@@ -6,6 +6,9 @@ import Accordions from './Accordions';
 import Popular from './Popular';
 import ScrollToTop from './ScrollToTop';
 import Link from 'next/link';
+import { ProductGallery } from './ProductGallery';
+// import ProductGallery from './ProductGallery';
+// import ProductGallery from './ProductGallery'; 
 
 export default function Productpages({ product }) {
     const { toggleCartItem, cart, products } = useCart();
@@ -73,10 +76,14 @@ export default function Productpages({ product }) {
             <ScrollToTop />
             <div className="current_card " key={product.id}>
                 <div className="current_card_left">
+                    <ProductGallery images={product.src}
+                        rutubeId={product.rutube_id}
+                        productName={product.name} />
                     {/* <img src={`../img/${product.src[0]}`}
                         alt={product.name}
                         className="main_img" /> */}
-                    <img
+
+                    {/* <img  Настройки до добавление видео
                         src={currentImage ? `../img/${currentImage}` : `../img/${product.src[0]}`}
                         alt={product.name}
                         className="main_img" />
@@ -90,11 +97,11 @@ export default function Productpages({ product }) {
                                 className="current_img" />
                         ))}
 
-                    </div>
+                    </div> */}
                 </div>
                 <div className="current_card_right">
                     <div className="current_block_column">
-                        <h5 className=" current_title">{product.name}</h5>
+                        <h5 className="current_title">{product.name}</h5>
                         <p className="current_articul">{product.article || 'Пусто'}</p>
                     </div>
                     <div className="sale">Хит продаж</div> {/* Добавить акцию */}

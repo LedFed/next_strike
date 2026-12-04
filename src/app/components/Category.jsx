@@ -3,9 +3,10 @@ import React from 'react'
 
 export default function Category() {
     const catalog = [
+        { title: 'Салюты', active: true, links: './icons/salut.svg', chapter: "Фейрверки салюты в Челябинске" },
         { title: 'Гранаты', active: true, links: './icons/free-icon-grenade-1281087.svg', chapter: "Раздел страйкбольных гранат" },
         { title: 'Дым', active: true, links: './icons/free-icon-grenade-2514237.svg', chapter: "Раздел страйкбольных дымов и дымовых завес" },
-        { title: 'МинаРастяжка', active: true, links: './icons/free-icon-grenade-13091752.svg', chapter: "Раздел страйкбольных мин и растяжек" },
+        { title: 'МинаРастяжка', active: false, links: './icons/free-icon-grenade-13091752.svg', chapter: "Раздел страйкбольных мин и растяжек" },
         { title: 'Пульты', active: false, links: './icons/free-icon-remote-16276269.svg', chapter: "Раздел пультов для дистанционного запуска гранат, дымов и растяжек" },
         { title: 'Обмундирования', active: false, links: './icons/free-icon-paintball-1099542.svg', chapter: "Раздел страйкбольных гранат" },
         { title: 'Пульки', active: false, links: './icons/free-icon-paintball-588794_1.svg', chapter: "Раздел страйкбольных гранат" },
