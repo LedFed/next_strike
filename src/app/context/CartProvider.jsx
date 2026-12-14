@@ -29,7 +29,18 @@ export const CartProvider = ({ children }) => {
                 // const products = JSON.parse(jsonData);
                 const res = await fetch('/bdlist.json')
                 const data = await res.json();
-                setProducts(data);
+
+                const sortedData = [...data].sort((a, b) => {
+                    const isASalute = a.category?.toLoweCase() === 'салюты';
+                    const isBSalute = a.category?.toLoweCase() === 'салюты';
+
+                    if (isASalute && !isASalute) return -1;
+                    if (!isASalute && isBSalute) return 1;
+                    return 0;
+                })
+
+                setProducts(sortedData);
+                // setProducts(data);
                 // console.log('Полученные данные:', data);
             } catch (error) {
                 console.log(error);
