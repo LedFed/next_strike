@@ -7,9 +7,12 @@ import Breadcrumbs from '../components/Breadcrumbs';
 import Loading from '../dashboard/loading';
 
 // export const metadata = {
-//   title: 'Каталог | страйкбольного магазина strikeops',
-//   description: 'Магазин страйкбольных гранат strikeops: страйкбольные гранаты, дымы, мины-растяжки, армейская пиротехника, петарды',
-//   // icons: '/favicon.ico'
+//     title: 'Каталог | интернет магазина strikeops в Челябинске',
+//     description: 'Магазин страйкбольных гранат strikeops: страйкбольные гранаты, дымы, мины-растяжки, армейская пиротехника, петарды',
+//     // icons: '/favicon.ico'
+//     alternates: {
+//         canonical: 'https://strikeops.ru/catalog',
+//     },
 // };
 
 export default function Catalog() {

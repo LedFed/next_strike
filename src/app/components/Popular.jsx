@@ -12,6 +12,7 @@ export default function Popular({ mas }) {
 
     return (
         <>
+            <h2 className='title'> Также могут понравиться</h2>
             <div className="card_items">
                 {mas.slice(0, count).map(product => (
                     <CardItem key={product.id} product={product} />

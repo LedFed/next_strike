@@ -1,4 +1,4 @@
-'use client';
+// 'use client';
 
 import Breadcrumbs from "../../app/components/Breadcrumbs";
 import CardItem from '../../app/components/CardItem';
@@ -7,7 +7,7 @@ import "@/app/globals.css";
 import fs from 'fs';
 import Head from "next/head";
 import path from 'path';
-import { title } from "process";
+// import { title } from "process";
 import { useEffect, useState } from "react";
 
 
@@ -34,8 +34,8 @@ export async function getStaticProps({ params }) {
         const jsonData = fs.readFileSync(filePath);
         const data = JSON.parse(jsonData);
 
-        const description = categoriesData[params.id]
-        const HeadMeta = metaTeg[params.id]
+        const description = categoriesData[params.id] || null;
+        const HeadMeta = metaTeg[params.id] || null;
 
         const products = data.filter(product => product.category === params.id)
 
@@ -43,12 +43,18 @@ export async function getStaticProps({ params }) {
             props: {
                 products,
                 description,
-                HeadMeta
+                HeadMeta,
+                categoryId: params.id
             }
         };
     } catch (error) {
         console.error('Ошибка при получении данных продукта:', error);
-        return { props: { products: null, description: null } };
+        return {
+            props: {
+                products: null, description: null, HeadMeta: null,
+                categoryId: params?.id || null,
+            }
+        };
     }
 }
 
@@ -72,17 +78,67 @@ const categoriesData = {
     'Сигнальное': [{ title: 'Сигнальный пистолет', content: 'противника или создать эффект неожиданности.' }, { title: 'Дымовые завесы', content: 'Дымовая надежную работу в любых условиях.' }],
 };
 
+// const metaTeg = {
+//     'Салюты': { title: 'Батареи салютов и фейерверки купить в Челябинске — каталог и цены с доставкой по РФ', chapter: 'Большой выбор сертифицированных батарей салютов от 7 до 300 залпов. Быстрая курьерская доставка по Челябинску в день заказа и отправка по всей России. Выбирайте яркий финал праздника в каталоге!' },
+//     'Гранаты': { title: 'Страйкбольные Гранаты', chapter: 'Страйкбольные гранаты используются в страйкболе для создания тактических ситуаций.' },
+//     'Дым': { title: 'Дымовые гранаты', chapter: 'Дымовые гранаты создают облако дыма, которое используется для маскировки.' },
+//     // 'МинаРастяжка': { title: 'Мины-растяжки', chapter: 'Мины-растяжки активируются при натяжении, создавая эффект неожиданности.' },
+//     'Петарды': { title: 'Петарды', chapter: 'Петарды взрывное пиротехническое изделие. Популярные развлекательные петарды разной мощности от самых мощных до обычных корсаров' },
+//     'Пневматика': { title: 'Пневматика', chapter: 'Узнайте, нужна ли лицензия на пневматику, где можно стрелять и можно ли использовать пневматический пистолет для охоты и самообороны.' },
+//     'Сигнальное': { title: 'Сигнальное', chapter: 'Ищете, где купить сигнальные пистолеты? В интернет-магазине StrikeOps большой выбор сигнального оружия по выгодным ценам. Быстрая доставка из Челябинска по всей РФ!' }
+// };
+
 const metaTeg = {
-    'Салюты': { title: 'Батареи салютов и фейерверки купить в Челябинске — каталог и цены с доставкой по РФ', chapter: 'Большой выбор сертифицированных батарей салютов от 7 до 300 залпов. Быстрая курьерская доставка по Челябинску в день заказа и отправка по всей России. Выбирайте яркий финал праздника в каталоге!' },
-    'Гранаты': { title: 'Страйкбольные Гранаты', chapter: 'Страйкбольные гранаты используются в страйкболе для создания тактических ситуаций.' },
-    'Дым': { title: 'Дымовые гранаты', chapter: 'Дымовые гранаты создают облако дыма, которое используется для маскировки.' },
-    // 'МинаРастяжка': { title: 'Мины-растяжки', chapter: 'Мины-растяжки активируются при натяжении, создавая эффект неожиданности.' },
-    'Петарды': { title: 'Петарды', chapter: 'Петарды взрывное пиротехническое изделие. Популярные развлекательные петарды разной мощности от самых мощных до обычных корсаров' },
-    'Пневматика': { title: 'Пневматика', chapter: 'Узнайте, нужна ли лицензия на пневматику, где можно стрелять и можно ли использовать пневматический пистолет для охоты и самообороны.' },
-    'Сигнальное': { title: 'Сигнальное', chapter: 'Ищете, где купить сигнальные пистолеты? В интернет-магазине StrikeOps большой выбор сигнального оружия по выгодным ценам. Быстрая доставка из Челябинска по всей РФ!' }
+    'Салюты': {
+        h1: 'Салюты и фейрверки в Челябинске',
+        title: 'Салюты и фейерверки купить в Челябинске с доставкой по РФ от 1200',
+        chapter: 'Большой выбор сертифицированных батарей салютов от 7 до 300 залпов. Быстрая курьерская доставка по Челябинску в день заказа и отправка по всей России. Выбирайте яркий финал праздника в каталоге!',
+    },
+    'Гранаты': {
+        h1: 'Страйкбольные Гранаты в Челябинске',
+        title: 'Страйкбольные Гранаты',
+        chapter: 'Страйкбольные гранаты используются в страйкболе для создания тактических ситуаций.',
+    },
+    'Дым': {
+        h1: 'Дымовые гранаты',
+        title: 'Дымовые гранаты',
+        chapter: 'Дымовые гранаты создают облако дыма, которое используется для маскировки.',
+    },
+    'Петарды': {
+        h1: 'Петарды в Челябинске',
+        title: 'Петарды',
+        chapter: 'Петарды взрывное пиротехническое изделие. Популярные развлекательные петарды разной мощности от самых мощных до обычных корсаров',
+    },
+    'Пневматика': {
+        h1: 'Пневматика',
+        title: 'Пневматика',
+        chapter: 'Узнайте, нужна ли лицензия на пневматику, где можно стрелять и можно ли использовать пневматический пистолет для охоты и самообороны.',
+    },
+    'Сигнальное': {
+        h1: 'Сигнальное',
+        title: 'Сигнальное',
+        chapter: 'Ищете, где купить сигнальные пистолеты? В интернет-магазине StrikeOps большой выбор сигнального оружия по выгодным ценам. Быстрая доставка из Челябинска по всей РФ!',
+    },
 };
 
-const Stage = ({ products, description, HeadMeta }) => {
+// export async function generateMetadata({ params }) {
+//   const categoryName = decodeURIComponent(params.id);
+//   const headMeta = metaTeg[categoryName];
+
+//   return {
+//     title: headMeta?.title || `${categoryName} — купить в интернет-магазине StrikeOps`,
+//     description: headMeta?.chapter || `Каталог товаров категории ${categoryName} с доставкой по Челябинску и всей России.`,
+//     alternates: {
+//       canonical: `https://strikeops.ru${encodeURIComponent(categoryName)}`,
+//     },
+//   };
+// }
+
+// export default function CategoryPage({ params }) {
+// />;
+// }
+
+const Stage = ({ products, description, HeadMeta, categoryId }) => {
     const [listitem, setListitem] = useState([]);
     const [visibleCount, setVisibleCount] = useState(16);
 
@@ -133,12 +189,22 @@ const Stage = ({ products, description, HeadMeta }) => {
     return (
 
         <div>
+            {/* <Head>
+                <title>{HeadMeta?.title}</title>
+                <meta name="description" content={HeadMeta?.chapter} />
+            </Head> */}
+
             <Head>
                 <title>{HeadMeta?.title}</title>
                 <meta name="description" content={HeadMeta?.chapter} />
+                <link
+                    rel="canonical"
+                    href={`https://strikeops.ru/category/${encodeURIComponent(categoryId)}`}
+                />
             </Head>
 
             <div className="container">
+                <h1 className="title chapter_title">{HeadMeta?.h1}</h1>
                 <Breadcrumbs items={breadcrumbsItems} />
 
                 <div className='catalog_sort_right'>

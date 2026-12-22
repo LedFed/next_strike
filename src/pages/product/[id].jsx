@@ -1,4 +1,4 @@
-'use client';
+// 'use client';
 
 import Breadcrumbs from "../../app/components/Breadcrumbs";
 // import CardItem from '../../app/components/CardItem';
@@ -32,14 +32,14 @@ export async function getStaticProps({ params }) {
 
         const product = data.find(i => i.code.toString() === params.id) || null;
         // console.log(product);
-        return { props: { product } };
+        return { props: { product, productId: params.id } };
     } catch (error) {
         console.error('Ошибка при получении данных продукта:', error);
-        return { props: { product: null } };
+        return { props: { product: null, productId: params?.id || null, } };
     }
 }
 
-const Stage = ({ product }) => {
+const Stage = ({ product, productId }) => {
 
     const breadcrumbsItems = [
         { title: 'Главная', link: '/' },
@@ -48,8 +48,20 @@ const Stage = ({ product }) => {
     return (
         <>
             <Head>
-                <title>{product?.name}</title>
-                <meta name="description" content= {product?.name} />
+                <title>
+                    {`${product?.name}${product?.article ? ` (арт. ${product.article})` : ''} купить в Челябинске — цена в StrikeOps ${product?.price} ₽`}
+                </title>
+                <meta
+                    name="description"
+                    content={`${product?.category ? `${product.category}: ` : ''}${product?.name}${product?.article ? `, артикул ${product.article}` : ''} — купить в Челябинске${product?.price ? ` за ${product.price} ₽` : ''}. В наличии, самовывоз (ул. Гагарина, 5Б/3) и быстрая доставка по городу.`}
+                />
+
+                {productId && (
+                    <link
+                        rel="canonical"
+                        href={`https://strikeops.ru/product/${encodeURIComponent(productId)}`}
+                    />
+                )}
             </Head>
             <div>
 

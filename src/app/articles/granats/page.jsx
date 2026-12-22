@@ -1,24 +1,23 @@
 import Breadcrumbs from '@/app/components/Breadcrumbs';
-// import Head from 'next/head';
 import React from 'react'
 
 export const metadata = {
-    title: 'Что такое страйкбольная граната ?',
-    description: 'Страйкбольная граната — это специальное устройство, предназначенное для использования в страйкболе, тактической игре, имитирующей действия боевой гранаты.'
+    title: 'Что такое страйкбольная граната: виды, принцип работы и наполнители',
+    description:
+        'Страйкбольная граната — это специальное устройство для страйкбола, имитирующее взрыв, светошумовой эффект или разлет осколков. Узнайте, как устроены и какие бывают страйкбольные гранаты.',
+    alternates: {
+        canonical: 'https://strikeops.ru/articles/granats',
+    },
 };
 
 export default function page() {
     const breadcrumbsItems = [
         { title: 'Главная', link: '/' },
-        { title: 'Корзина', link: `/basket` }
+        { title: 'Корзина', link: `/articles/granats` }
     ];
 
     return (
         <>
-            {/* <Head>
-                <title>Что такое страйкбольная граната ?</title>
-                <meta name="description" content="Страйкбольная граната — это специальное устройство, предназначенное для использования в страйкболе, тактической игре, имитирующей действия боевой гранаты." />
-            </Head> */}
             <div className="container">
                 <Breadcrumbs items={breadcrumbsItems} />
 
@@ -64,14 +63,14 @@ export default function page() {
                 </ol>
 
                 <div className="article_img_midle">
-                    <img src="../img/uzrgm.png" alt="" className="article_picture" />
+                    <img src="../img/uzrgm.png" alt="uzrgm" className="article_picture" />
                 </div>
 
                 <h2 className='articles_title'>Материалы и мощность</h2>
                 <p className="articles_text ">Страйкбольные гранаты изготавливаются из различных материалов, таких как картон, пластик, металл и композиты, в зависимости от их назначения. Гранаты из картона чаще всего наполняются горохом для придания веса и добавления поражающих элементов. Мощность таких гранат сопоставима с мощностью пластиковых, а разница заключается лишь в форм-факторе. Пластиковые гранаты легкие и недорогие, их форм-фактор имитирует настоящие боевые гранаты, такие как РГД-5, Ф-1, М67, РГД-33, РГ-42 и другие.</p>
 
                 <div className="article_img_midle">
-                    <img src="../img/granats_all.png" alt="" className="article_picture" />
+                    <img src="../img/granats_all.png" alt="granats_all" className="article_picture" />
                 </div>
 
                 <p className="articles_text ">Максимальная мощность составляет 6 корсар или 120 дБ, что достаточно для достижения эффекта без риска травмирования игроков. Это связано с тем, что страйкбол — это игра с минимальным уровнем риска, где безопасность участников стоит на первом месте. Существуют два типа мощности: 4 и 6 корсар, в зависимости от правил площадки.</p>

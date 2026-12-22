@@ -32,7 +32,7 @@ export default function Footer() {
                             </svg>
 
                             </div>
-                            <p className="footer_copyright_text">2025 © Интернет-Магазин strikeops</p>
+                            <p className="footer_copyright_text">2026 © Интернет-Магазин strikeops</p>
                         </div>
 
                         <div className="footer_pages">

@@ -12,6 +12,7 @@ export const CartProvider = ({ children }) => {
     const [totalQuant, settotalQuant] = useState(0);
     const [totalSum, settotalSum] = useState(0);
     const [products, setProducts] = useState([]);
+    // const [productsItem, setProductItem] = useState([]);
 
 
     // async function getProducts() {
@@ -31,16 +32,16 @@ export const CartProvider = ({ children }) => {
                 const data = await res.json();
 
                 const sortedData = [...data].sort((a, b) => {
-                    const isASalute = a.category?.toLoweCase() === 'салюты';
-                    const isBSalute = a.category?.toLoweCase() === 'салюты';
+                    const isASalute = a.category?.toLowerCase() === 'салюты';
+                    const isBSalute = b.category?.toLowerCase() === 'салюты';
 
-                    if (isASalute && !isASalute) return -1;
+                    if (isASalute && !isBSalute) return -1;
                     if (!isASalute && isBSalute) return 1;
                     return 0;
                 })
 
                 setProducts(sortedData);
-                // setProducts(data);
+                // setProductItem(data);
                 // console.log('Полученные данные:', data);
             } catch (error) {
                 console.log(error);

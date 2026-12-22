@@ -12,17 +12,24 @@ import LayoutClient from './components/LayoutClient'
 import { Niramit } from 'next/font/google';
 const niramit = Niramit({
   subsets: ['latin'],
-  weight: ['200','300','400','500','600','700'],
-  style: ['normal','italic'],
+  weight: ['200', '300', '400', '500', '600', '700'],
+  style: ['normal', 'italic'],
   display: 'swap',
   variable: '--font-niramit' // необязательно, если хотите CSS-переменную
 });
 
 
+// export const metadata = {
+//   title: 'Каталог | страйкбольного магазина strikeops',
+//   description: 'Магазин страйкбольных гранат strikeops: страйкбольные гранаты, дымы, мина-растяжки, армейская пиротехника, петарды',
+//   // icons: '/favicon.ico'
+//   alternates: {
+//     canonical: '/',
+//   },
+// };
+
 export const metadata = {
-  title: 'Каталог | страйкбольного магазина strikeops',
-  description: 'Магазин страйкбольных гранат strikeops: страйкбольные гранаты, дымы, мина-растяжки, армейская пиротехника, петарды',
-  // icons: '/favicon.ico'
+  metadataBase: new URL('https://strikeops.ru'),
 };
 
 export default function RootLayout({ children }) {

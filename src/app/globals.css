@@ -397,7 +397,6 @@ span {
        column-gap: 10px;
   list-style-type: none;
   margin: 40px 0;
-  margin-top: 100px;
 }
 
 .breadcrumb_text {
@@ -1270,6 +1269,9 @@ footer .container {
   color: #181818;
   margin-top: 80px;
   margin-bottom: 40px;
+}
+.title.chapter_title {
+  margin-top: 100px;
 }
 .title.center {
   text-align: center;
@@ -2330,9 +2332,6 @@ header {
   .bakset_item_bottom {
     align-items: flex-end;
     margin-bottom: 8px;
-  }
-  .breadcrumb {
-    margin-top: 90px;
   }
   .catalog_sort_right {
     margin-top: 16px;
