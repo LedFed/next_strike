@@ -27,7 +27,7 @@ export default function Carousel({ slides = [] }) {
         <div className="embla__container">
           {slides.map((src, idx) => (
             <div className="embla__slide" key={idx}>
-              <h1 className='main_title'>{src.title}</h1>
+              {/* <h1 className='main_title'>{src.title}</h1> */}
               <Image src={src.img} alt={`slide-${idx}`} priority/>
               <Link href={src.links} className='btn'>Посмотреть</Link>
             </div>

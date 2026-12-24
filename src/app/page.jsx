@@ -8,8 +8,8 @@ import EmblaCarousel from './components/EmblaCarousel';
 
 export const metadata = {
   metadataBase: new URL('https://strikeops.ru'),
-  title: 'Страйкбольный интернет магазин strikeops - гранаты, мины, дымы для страйкбола и пейнтбола',
-  description: 'Магазин страйкбольных гранат Купить гранаты, мины, дымы для страйкбола в одном месте по низким ценам. Быстрая доставка по всей России.',
+  title: 'Страйкбольный магазин StrikeOps в Челябинске — купить гранаты, дымы, петарды и салюты',
+  description: 'Магазин страйкбольных гранат Купить гранаты, мины, дымы для страйкбола и салюты в одном месте по низким ценам. Быстрая доставка по всей России.',
   alternates: {
     canonical: '/',
   },
@@ -44,7 +44,9 @@ export default async function Main() {
       <div className="container">
 
         <EmblaCarousel slides={slides} />
-
+        <h1 className="glav_title">
+          Страйкбольная пиротехника и салюты в Челябинске — интернет-магазин StrikeOps
+        </h1>
         <h2 className="title">Категории товаров</h2>
         <Category />
         <h2 className="title">Популярные товары</h2>

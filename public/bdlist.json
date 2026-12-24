@@ -1141,7 +1141,6 @@
       "20250304_124422.jpg"
     ]
   },
- 
   {
     "code": 84,
     "article": "RAGRGD-6M",
@@ -1186,7 +1185,6 @@
       "20250304_124131.jpg"
     ]
   },
-  
   {
     "code": 88,
     "article": "RAGF-1A",
@@ -1746,9 +1744,6 @@
       "photo_7_2025-09-14_01-52-29.jpg"
     ]
   },
-  
-  
-
   {
     "code": 127,
     "article": "P20",
@@ -2441,6 +2436,40 @@
     ]
   },
   {
+    "id": 596,
+    "code": 596,
+    "name": "Салют Фейерверк 'Хлопоша' (0,8/49) ",
+    "category": "Салюты",
+    "mfr": "Сибирский Фейерверк",
+    "caliber": 0.8,
+    "shots": 49,
+    "rutube_id": "a63bd3ed81ec1f195b43e373c65181b4",
+    "description": "",
+    "filler": "Салюты",
+    "article": "SB122",
+    "price": 2700,
+    "src": [
+      "hloposha.webp"
+    ]
+  },
+  {
+    "id": 595,
+    "code": 595,
+    "name": "Салют Фейерверк 'Ягода малинка' (0,8/36) свист",
+    "category": "Салюты",
+    "mfr": "Сибирский Фейерверк",
+    "caliber": 0.8,
+    "shots": 36,
+    "rutube_id": "aef2337f92d962c8106c9666a882d8b9",
+    "description": "",
+    "filler": "Салюты",
+    "article": "SB113",
+    "price": 3000,
+    "src": [
+      "yagoda.webp"
+    ]
+  },
+  {
     "id": 600,
     "code": 600,
     "name": "Батарея салютов Отпадный (75/1)",
@@ -2452,7 +2481,7 @@
     "description": "Яркая батарея салютов с разноцветными пионами и золотым финалом.",
     "filler": "Салюты",
     "article": "SB124",
-    "price": 9000,
+    "price": 8000,
     "src": [
       "salutotpaniy.png"
     ]
@@ -2724,7 +2753,7 @@
     "description": "",
     "filler": "Салюты",
     "article": "SB146",
-    "price": 4000,
+    "price": 2900,
     "src": [
       "pelmenhaus.webp"
     ]
@@ -2809,26 +2838,43 @@
     "description": "",
     "filler": "Салюты",
     "article": "SB126",
-    "price": 10000,
+    "price": 9000,
     "src": [
       "obaldennyy.webp"
     ]
   },
   {
-    "id": 624,
-    "code": 624,
-    "name": "Батарея салютов Суперовый (180/0.8)",
+    "id": 622,
+    "code": 628,
+    "name": "Батарея салютов Драйв (100/0,8)",
+    "category": "Салюты",
+    "mfr": "Азбука салютов",
+    "caliber": 0.8,
+    "shots": 100,
+    "rutube_id": "1617901a71e1f2a09ea733dd5bd23e12",
+    "description": "",
+    "filler": "Салюты",
+    "article": "ASB116",
+    "price": 7000,
+    "src": [
+      "drayv.webp"
+    ]
+  },
+  {
+    "id": 622,
+    "code": 622,
+    "name": "Салют Фейерверк 'Огненные мелодии' (0,8/54) веер",
     "category": "Салюты",
     "mfr": "Сибирский Фейерверк",
     "caliber": 0.8,
-    "shots": 180,
-    "rutube_id": "b8380a0f9b05ddef94f20e0f4d42560f",
+    "shots": 54,
+    "rutube_id": "ad7bb05477215c267b9efd9fbed5a7be",
     "description": "",
     "filler": "Салюты",
-    "article": "SB107",
-    "price": 16000,
+    "article": "SB184",
+    "price": 5500,
     "src": [
-      "superovyy.webp"
+      "ogneny.webp"
     ]
   },
   {
@@ -2843,7 +2889,7 @@
     "description": "",
     "filler": "Салюты",
     "article": "SB104",
-    "price": 5500,
+    "price": 4500,
     "src": [
       "konfetka.webp"
     ]

@@ -46,7 +46,7 @@ export default function Footer() {
 
                             <div className="footer_market">
                                 <h5 className="footer_title">Магазин</h5>
-                                <Link href="/catalog" className="footer_text">Католог</Link>
+                                <Link href="/catalog" className="footer_text">Каталог</Link>
                                 <Link href="/" className="footer_text">FAQ</Link>
                                 {/* <Link href="/delivery" className="footer_text">О магазине</Link> */}
 
